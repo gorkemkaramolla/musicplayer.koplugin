@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "name": "Music player",
+      "items": [
+        {
+          "name": "Play / pause",
+          "action": "./run.sh",
+          "params": "toggle",
+          "exitmenu": false
+        },
+        {
+          "name": "Previous track",
+          "action": "./run.sh",
+          "params": "previous",
+          "exitmenu": false
+        },
+        {
+          "name": "Next track",
+          "action": "./run.sh",
+          "params": "next",
+          "exitmenu": false
+        },
+        {
+          "name": "Volume +",
+          "action": "./run.sh",
+          "params": "louder",
+          "exitmenu": false
+        },
+        {
+          "name": "Volume -",
+          "action": "./run.sh",
+          "params": "quieter",
+          "exitmenu": false
+        },
+        {
+          "name": "Stop playback",
+          "action": "./run.sh",
+          "params": "stop",
+          "exitmenu": false
+        },
+        {
+          "name": "Tracks",
+          "items": [
+            {
+              "name": "Play all",
+              "action": "./run.sh",
+              "params": "folder",
+              "exitmenu": false
+            }
+          ]
+        },
+        {
+          "name": "Refresh lists",
+          "action": "./run.sh",
+          "params": "menu",
+          "exitmenu": false,
+          "refresh": true
+        }
+      ]
+    }
+  ]
+}

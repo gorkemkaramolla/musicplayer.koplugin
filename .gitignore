@@ -1,0 +1,6 @@
+# Release builds go to GitHub releases, not the repository.
+dist/
+
+# Internal Turkish notes, kept local.
+DEVIR.md
+YOL-HARITASI.md

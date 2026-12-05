@@ -3,6 +3,7 @@ local UIManager = require("ui/uimanager")
 local InfoMessage = require("ui/widget/infomessage")
 local Menu = require("ui/widget/menu")
 local Online = {}
+local DIR = debug.getinfo(1, "S").source:sub(2):match("^(.*/)") or "./"
 
 local function message(text)
     UIManager:show(InfoMessage:new{ text = text })
@@ -93,10 +94,7 @@ function Online.radio(selectTrack)
     local function station(name, path)
         tracks[#tracks + 1] = { name = name, path = path, ext = _("Live radio"), remote = true, live = true }
     end
-    local base = "http://playerservices.streamtheworld.com/api/livestream-redirect/"
-    station("Virgin Radio Türkiye", base .. "VIRGIN_RADIO.mp3")
-    station("Süper FM", base .. "SUPER_FM.mp3")
-    station("Metro FM", base .. "METRO_FM.mp3")
+    for _, entry in ipairs(dofile(DIR .. "stations.lua")) do station(entry[1], entry[2]) end
     local custom = G_reader_settings:readSetting("musicplayer_stations", {})
     for _, entry in ipairs(custom) do
         if type(entry.name) == "string" and streamUrl(entry.path) then station(entry.name, entry.path) end
